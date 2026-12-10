@@ -209,7 +209,7 @@ a{color:inherit}
 .fbtns{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
 .fbtns button{font:700 14px/1 Inter;padding:12px 14px;border:1px solid var(--ink);background:none;cursor:pointer}
 .fbtns button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#fff}
-.dur{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:20px}
+.dur{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:20px}
 .dur div{background:var(--soft);padding:14px}.dur b{display:block;font:800 26px/1 Unbounded;color:var(--o)}.dur span{font-size:13px;color:var(--mute)}
 .kvhead{margin-top:64px;padding-top:28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 40px;align-items:baseline}
 .kvhead p{margin:0;color:var(--mute)}
@@ -466,16 +466,17 @@ footer a{color:#fff}
  <div class="wrap">
   <span class="tag"><span class="uk">Комплект</span><span class="en">Campaign kit</span></span>
   <h2><span class="uk">Одна історія — будь-який формат</span><span class="en">One story, any format</span></h2>
-  <p class="lead" style="margin-top:22px"><span class="uk">Основний ролик 30″ зроблено в 16:9. На запит можна зробити різні формати роликів: вертикаль 9:16, квадрат, скорочені версії 15″ і короткі 5″. Головну дію в кадрі тримали ближче до центру, тож вертикаль вирізається з тієї ж сцени без перезйомки.</span><span class="en">The main 30″ film was made in 16:9. On request, other formats can be made: vertical 9:16, square, 15″ cut-downs and 5″ shorts. The main action was kept near the centre of the frame, so the vertical version is cut from the same scene with no reshoot.</span></p>
+  <p class="lead" style="margin-top:22px"><span class="uk">Готовий набір: основний ролик 30″ у горизонталі 16:9 і вертикалі 9:16, а також скорочені версії 15″ і 5″ у 16:9. Під будь-яку задачу можна зробити й інші формати та хронометражі. Головну дію в кадрі тримали ближче до центру, тож нові формати вирізаються з тієї ж сцени без перезйомки.</span><span class="en">The ready set: the main 30″ film in horizontal 16:9 and vertical 9:16, plus 15″ and 5″ cut-downs in 16:9. Any other format or length can be made for any task. The main action was kept near the centre of the frame, so new formats are cut from the same scene with no reshoot.</span></p>
   <div class="fmt">
    <div class="fstage" id="fstage"><video src="v/loop.mp4" muted loop playsinline autoplay preload="metadata" poster="img/s11.webp" aria-hidden="true"></video><div class="fmask" id="fmask"></div></div>
    <div>
     <div class="fbtns" id="fbtns"><button data-ar="16/9" aria-pressed="true">16:9</button><button data-ar="9/16" aria-pressed="false">9:16</button><button data-ar="1/1" aria-pressed="false">1:1</button></div>
     <p style="color:var(--mute)"><span class="uk">Натисніть формат і подивіться, як він «сідає» на сцену.</span><span class="en">Pick a format and see how it sits on the scene.</span></p>
     <div class="dur">
-     <div><b>30″</b><span class="uk">основний</span><span class="en">main</span></div>
-     <div><b>15″</b><span class="uk">на запит</span><span class="en">on request</span></div>
-     <div><b>5″</b><span class="uk">«коротиші» на запит</span><span class="en">shorts on request</span></div>
+     <div><b>30″</b><span>16:9 · 9:16</span></div>
+     <div><b>15″</b><span>16:9</span></div>
+     <div><b>5″</b><span>16:9</span></div>
+     <div><b>+</b><span class="uk">будь-які інші під задачу</span><span class="en">any other on request</span></div>
     </div>
    </div>
   </div>
@@ -514,7 +515,7 @@ footer a{color:#fff}
  </div>
 </section>
 
-<footer><span>FOXTROT / SNOWFLAKES / 30 sec / 12.2026</span><span>AI generated</span></footer>
+<footer><span class="uk">ФОКСТРОТ / ЗНІЖИНКИ / 30 сек / 12.2026</span><span class="en">FOXTROT / SNOWFLAKES / 30 sec / 12.2026</span><span class="uk">Створено за допомогою ШІ</span><span class="en">AI generated</span></footer>
 
 <script>
 {
