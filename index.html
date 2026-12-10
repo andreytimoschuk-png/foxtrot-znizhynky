@@ -266,7 +266,7 @@ footer a{color:#fff}
   </div>
   <div class="fmts" id="fmts" role="group" aria-label="Formats">
    <button data-f="169" aria-pressed="true">16:9</button><button data-f="916" aria-pressed="false">9:16</button><button data-f="45" disabled>4:5</button><button data-f="15" disabled><span class="uk">15 сек</span><span class="en">15 sec</span></button><button data-f="5" disabled><span class="uk">5 сек</span><span class="en">5 sec</span></button>
-   <em><span class="uk">Приглушені формати в роботі</span><span class="en">Dimmed formats are in progress</span></em>
+   <em><span class="uk">4:5 — в роботі</span><span class="en">4:5 in progress</span></em>
   </div>
   </div>
  </div>
@@ -668,11 +668,11 @@ let saved='uk';try{saved=localStorage.getItem('fx-l')||(new URLSearchParams(loca
 const fv=$('filmv'),pl=$('film');
 const playFilm=()=>{pl.classList.add('on');fv.controls=true;fv.muted=false;fv.play().catch(()=>{})};
 /* format switch: add '15' and '5' here when the cut-downs are ready */
-const FM={'169':{src:'v/film.mp4',poster:'img/poster.webp',v:0},'916':{src:'v/film_9x16.mp4',poster:'img/poster_9x16.webp',v:1}};
+const FM={'169':{src:'v/film.mp4',poster:'img/poster.webp',v:0},'916':{src:'v/film_9x16.mp4',poster:'img/poster_9x16.webp',v:1},'15':{src:'v/film_15s.mp4',poster:'img/poster_15s.webp',v:0,d:'0:15'},'5':{src:'v/film_5s.mp4',poster:'img/poster_5s.webp',v:0,d:'0:05'}};
 let fcur='169';
 function setFmt(f,play){const m=FM[f];if(!m)return;
  document.querySelectorAll('#fmts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
- if(f!==fcur){const was=!fv.paused;fcur=f;fv.pause();fv.src=m.src;fv.poster=m.poster;pl.classList.toggle('v',!!m.v);if(was)play=true}
+ if(f!==fcur){const was=!fv.paused;fcur=f;fv.pause();fv.src=m.src;fv.poster=m.poster;pl.classList.toggle('v',!!m.v);pl.querySelectorAll('.pl span').forEach(x=>x.textContent=x.textContent.replace(/\d:\d\d/,m.d||'0:30'));if(was)play=true}
  if(play)playFilm()}
 document.querySelectorAll('#fmts button').forEach(b=>{if(FM[b.dataset.f])b.disabled=false;b.addEventListener('click',()=>setFmt(b.dataset.f,pl.classList.contains('on')))});
 $('pover').addEventListener('click',playFilm);
