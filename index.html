@@ -62,8 +62,11 @@ a{color:inherit}
 .pover .pl{position:absolute;left:16px;bottom:14px;font:600 14px/1 Inter,sans-serif;background:var(--n);padding:8px 11px}
 .player.on .pover{display:none}
 .fmts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}
-.fmts>span{font:700 14px/1 Unbounded,Inter;padding:11px 14px;border:1px solid #33405f;color:#5a6683}
-.fmts>span.on{background:var(--y);border-color:var(--y);color:#121212}
+.fmts>button{font:700 14px/1 Unbounded,Inter;padding:12px 14px;min-height:44px;border:1px solid #6b7896;background:none;color:#f2f4f8;cursor:pointer}
+.fmts>button:hover:not(:disabled){border-color:var(--y)}
+.fmts>button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#121212}
+.fmts>button:disabled{border-color:#33405f;color:#5a6683;cursor:default}
+.player.v{aspect-ratio:9/16;height:min(calc(100svh - 150px),900px);width:auto;max-width:100%;margin:0 auto}
 .fmts em{font-style:normal;font-size:13px;color:#a9b3c7;margin-left:6px}
 .xfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #26314d;margin-top:28px}
 .facts div{padding:16px 18px 0 0}.facts b{display:block;font:800 26px/1 Unbounded,Inter,sans-serif;color:var(--y)}.facts span{font-size:14px;color:#a9b3c7}
@@ -261,9 +264,9 @@ footer a{color:#fff}
    <video id="filmv" src="v/film.mp4" poster="img/poster.webp" preload="metadata" playsinline></video>
    <button class="pover" id="pover" aria-label="Play"><span class="pb"></span><span class="pl"><span class="uk">▶ Дивитися зі звуком · 0:30</span><span class="en">▶ Watch with sound · 0:30</span></span></button>
   </div>
-  <div class="fmts" aria-label="Formats">
-   <span class="on">16:9</span><span>9:16</span><span>4:5</span><span><span class="uk">15 сек</span><span class="en">15 sec</span></span><span><span class="uk">5 сек</span><span class="en">5 sec</span></span>
-   <em><span class="uk">16:9 готовий · інші формати в роботі</span><span class="en">16:9 ready · other formats in progress</span></em>
+  <div class="fmts" id="fmts" role="group" aria-label="Formats">
+   <button data-f="169" aria-pressed="true">16:9</button><button data-f="916" aria-pressed="false">9:16</button><button data-f="45" disabled>4:5</button><button data-f="15" disabled><span class="uk">15 сек</span><span class="en">15 sec</span></button><button data-f="5" disabled><span class="uk">5 сек</span><span class="en">5 sec</span></button>
+   <em><span class="uk">Приглушені формати в роботі</span><span class="en">Dimmed formats are in progress</span></em>
   </div>
   </div>
  </div>
@@ -664,8 +667,16 @@ let saved='uk';try{saved=localStorage.getItem('fx-l')||(new URLSearchParams(loca
 /* film */
 const fv=$('filmv'),pl=$('film');
 const playFilm=()=>{pl.classList.add('on');fv.controls=true;fv.muted=false;fv.play().catch(()=>{})};
+/* format switch: add '15' and '5' here when the cut-downs are ready */
+const FM={'169':{src:'v/film.mp4',poster:'img/poster.webp',v:0},'916':{src:'v/film_9x16.mp4',poster:'img/poster_9x16.webp',v:1}};
+let fcur='169';
+function setFmt(f,play){const m=FM[f];if(!m)return;
+ document.querySelectorAll('#fmts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+ if(f!==fcur){const was=!fv.paused;fcur=f;fv.pause();fv.src=m.src;fv.poster=m.poster;pl.classList.toggle('v',!!m.v);if(was)play=true}
+ if(play)playFilm()}
+document.querySelectorAll('#fmts button').forEach(b=>{if(FM[b.dataset.f])b.disabled=false;b.addEventListener('click',()=>setFmt(b.dataset.f,pl.classList.contains('on')))});
 $('pover').addEventListener('click',playFilm);
-[['obtn',600],['wbtn',350]].forEach(([id,d])=>$(id).addEventListener('click',e=>{e.preventDefault();pl.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(playFilm,d)}));
+[['obtn',600],['wbtn',350]].forEach(([id,d])=>$(id).addEventListener('click',e=>{e.preventDefault();setFmt('169');pl.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(playFilm,d)}));
 const nav=$('nav');const onS=()=>nav.classList.toggle('on',scrollY>$('made').offsetTop-70);addEventListener('scroll',onS,{passive:true});onS();
 
 /* snow */
